@@ -1,0 +1,6 @@
+{
+  "name": "OTS Business Desk",
+  "description": "Offline-first retail and wholesale business management desktop application for Bangladesh by Organic Traffic Solution (OTS).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
