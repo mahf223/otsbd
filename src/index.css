@@ -1,0 +1,130 @@
+@import "@fontsource/noto-sans-bengali/400.css";
+@import "@fontsource/noto-sans-bengali/500.css";
+@import "@fontsource/noto-sans-bengali/600.css";
+@import "@fontsource/noto-sans-bengali/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ots: #1FBBE8;
+  --color-ots-dark: #0A7B9C;
+  --color-ots-hover: #086580;
+  --font-sans: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Offline native print engine — preserves exact Bengali conjunct shaping */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #ots-printable-invoice,
+  #ots-printable-invoice * {
+    visibility: visible;
+  }
+
+  #ots-printable-invoice {
+    position: fixed;
+    left: 0;
+    top: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    font-family: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #ots-printable-invoice[data-paper="A4"] {
+    width: 100% !important;
+    max-width: 210mm !important;
+    padding: 12mm !important;
+  }
+
+  #ots-printable-invoice[data-paper="80MM"] {
+    width: 76mm !important;
+    padding: 2mm !important;
+    font-size: 11px !important;
+  }
+
+  #ots-printable-invoice[data-paper="58MM"] {
+    width: 54mm !important;
+    padding: 1.5mm !important;
+    font-size: 10px !important;
+  }
+
+  #ots-printable-report,
+  #ots-printable-report * {
+    visibility: visible;
+  }
+
+  #ots-printable-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    font-family: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #ots-printable-report table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  #ots-printable-report thead {
+    display: table-header-group !important;
+  }
+
+  #ots-printable-report tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ots-no-print {
+    display: none !important;
+  }
+}
+
+@page {
+  margin: 10mm;
+}
